@@ -37,10 +37,10 @@
 
 ### Week 3 — Text-to-SQL Agentic Pipeline *(Completed — Rating 8.7/10)*
 
-- **Stack:** Python · FastAPI · Streamlit · PostgreSQL · Docker · OpenAI API · Prompt Chaining
+- **Stack:** Python · FastAPI · Streamlit · PostgreSQL · Docker · Groq API (Llama 3.3 70B) · Prompt Chaining
 - Production-grade Text-to-SQL pipeline + state-based FastAPI SQL Agent over `classicmodels` PostgreSQL DB.
 - Modular workflow: Planner → Generator → Validator → Executor → Summarizer, self-correction up to 3 retries.
-- GPT-4o-mini prompt-chaining, rule-based SQL safety validation (blocks DML/DDL), structured JSON query logging.
+- Llama 3.3 70B prompt-chaining via Groq, rule-based SQL safety validation (blocks DML/DDL), structured JSON query logging.
 - 50-question benchmark: LLM-generated SQL executed on 88% of questions and returned the **correct result on 16%**. A later 100% run used stored ground-truth SQL, so it does not measure the model (see [the repo README](https://github.com/AaradhyaDT/fuseAiF_wk3_text2sql#benchmark-evaluation)).
 - Streamlit chat interface, Docker/Docker Compose containerized.
 - Repo: `AaradhyaDT/fuseAiF_wk3_text2sql`
