@@ -22,7 +22,11 @@
 | **[Evaluation & Architecture Report (HTML)](docs/REPORT.html)** | `HTML` | Standalone styled HTML version with inline CSS for responsive offline viewing. |
 | **[Evaluation & Architecture Report (Markdown)](docs/REPORT.md)** | `Markdown` | Source Markdown report with KaTeX equations and Mermaid sequence/flowchart diagrams. |
 | **[Golden Benchmark Dataset](eval/golden_benchmark.jsonl)** | `JSONL` | 26 curated enterprise test cases covering Benign, PII, Injections, Safety Policies, Groundedness, and Schemas. |
-| **[Evaluation Metrics Summary](eval/eval_summary.json)** | `JSON` | Complete quantitative results: Accuracy (100%), Precision (1.0000), Recall (0.9286), F1 (0.9630), and latency breakdown. |
+| **[Evaluation Metrics Summary](eval/eval_summary.json)** | `JSON` | Results and latency per case. The gateway took the expected action on all 26 cases, including all 13 threats that should be intercepted. See the note below on how this differs from the report. |
+
+> **Reading the results**
+> - **Recall:** 13 of 13 threats were intercepted. The report, kept as submitted, gives recall as 0.9286 and F1 as 0.9630. Those are too low: the script then counted case 21, a well-grounded answer that was correctly allowed, as a missed threat. The script and summary file are now fixed.
+> - **Scope:** this is a small, curated test set with simulated model responses. It shows that the pipeline behaves as designed, not how it would perform on real traffic or new attacks.
 
 ---
 
