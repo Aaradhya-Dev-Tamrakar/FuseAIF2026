@@ -41,7 +41,7 @@
 - Production-grade Text-to-SQL pipeline + state-based FastAPI SQL Agent over `classicmodels` PostgreSQL DB.
 - Modular workflow: Planner → Generator → Validator → Executor → Summarizer, self-correction up to 3 retries.
 - GPT-4o-mini prompt-chaining, rule-based SQL safety validation (blocks DML/DDL), structured JSON query logging.
-- **100.0% execution success, 100.0% result accuracy** on 50-question benchmark, zero retries required.
+- 50-question benchmark: LLM-generated SQL executed on 88% of questions and returned the **correct result on 16%**. A later 100% run used stored ground-truth SQL, so it does not measure the model (see [the repo README](https://github.com/AaradhyaDT/fuseAiF_wk3_text2sql#benchmark-evaluation)).
 - Streamlit chat interface, Docker/Docker Compose containerized.
 - Repo: `AaradhyaDT/fuseAiF_wk3_text2sql`
 
@@ -209,7 +209,7 @@ Topics (slides 22–69): time series ordering & lag (NLP positional analogy) · 
 
 - Admission: Passed entrance examination (March 2026) covering linear algebra, calculus, probability, Python, and ML.
 - REST API: Built a containerized customer REST API: FastAPI + PostgreSQL + Docker (4-layer architecture, asyncio concurrency).
-- Text-to-SQL agent: Developed a five-stage agentic pipeline (Planner → Generator → Validator → Executor → Summarizer) achieving 100% execution success and 100% accuracy on a 50-question benchmark.
+- Text-to-SQL agent: Built a five-stage agentic pipeline (Planner → Generator → Validator → Executor → Summarizer) and a 50-question benchmark; LLM-generated SQL ran successfully on 88% of questions and returned the correct result on 16%.
 - Churn & CLV modeling: End-to-end pipeline with Logistic Regression / Ridge / SGD classifiers; Stratified 5-fold CV ROC-AUC 0.841 ± 0.005; threshold-tuned for top-200 high-risk segment; Papermill automation.
 - Tree-based ensemble: Random Forest + XGBoost with ImbPipeline/SMOTE (zero leakage), SHAP explainability, GridSearch tuning, and Joblib serialization.
 - Probabilistic models: Bayesian estimation (MLE/MAP/full Bayes), Dirichlet-multinomial inference, Gaussian process regression, probabilistic graphical models, and Bayesian logistic regression via PyMC/ArviZ/pgmpy.
